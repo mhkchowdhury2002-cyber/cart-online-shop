@@ -2,7 +2,7 @@ import {auth,db} from "./firebase.js";
 import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {collection,addDoc,getDocs,doc,deleteDoc,updateDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 const $=id=>document.getElementById(id);
-const ADMIN_EMAIL="CHANGE_TO_YOUR_ADMIN_EMAIL"; // Must match firestore.rules
+const ADMIN_EMAIL="mhkchowdhury2002@gmail.com"; // Must match firestore.rules
 let isAdmin=false;
 $("adminLogin").onsubmit=async e=>{e.preventDefault();$("msg").textContent="";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){$("msg").textContent=err.message}};
 onAuthStateChanged(auth,async user=>{isAdmin=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();$("adminAuth").classList.toggle("hidden",isAdmin);$("adminArea").classList.toggle("hidden",!isAdmin);if(isAdmin){loadAdminData()}});
